@@ -22,7 +22,7 @@ git clone https://github.com/Echoleisure/agentstudy2026.git
 cd agentstudy2026
 # 把下载的静态站 ZIP 解压后，复制其中全部文件到这个目录，避免覆盖原有重要文件。
 git status
-git add index.html app.js data.js styles.css assets scripts README.md DEPLOY.md .nojekyll .gitignore
+git add index.html app.js data.js styles.css assets scripts kit interview-p0 docker k8s ai-coding edge-llm README.md DEPLOY.md .nojekyll .gitignore
 git commit -m "Add Agent QA study website"
 git push origin HEAD
 ```

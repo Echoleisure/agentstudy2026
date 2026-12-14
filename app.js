@@ -40,7 +40,16 @@
     ['chapter','系统笔记','book'],['cases','功能测试案例','list'],['metrics','指标与性能','target'],
     ['questions','面试题库','book'],['flash','随机抽题','refresh'],['lab','Python 实操','code'],['notes','个人笔记','notes'],['resources','资料与部署','external']
   ];
-  const navHtml=()=> nav.map(([id,label,ico],i)=>`${i===3||i===8?'<div class="nav-sep"></div>':''}<a href="${url(id)}" class="nav-link" data-nav="${id}">${icon(ico)}<span>${label}</span>${id==='questions'?'<span class="nav-count">80</span>':id==='metrics'?'<span class="nav-count">24</span>':''}</a>`).join('');
+  const studyModules=[
+    ['interview-p0/','八股 P0','book','MySQL、Redis、网络、网关与模型调用'],
+    ['docker/','Docker','layers','镜像、隔离、网络与容器测试'],
+    ['k8s/','Kubernetes','shield','工作负载、网络存储、控制器'],
+    ['ai-coding/','AI Coding','code','IDE、CLI Agent、Skills 与评测'],
+    ['edge-llm/','端侧模型','target','量化、端侧推理与终端测试']
+  ];
+  const navHtml=()=> nav.map(([id,label,ico],i)=>`${i===3||i===8?'<div class="nav-sep"></div>':''}<a href="${url(id)}" class="nav-link" data-nav="${id}">${icon(ico)}<span>${label}</span>${id==='questions'?'<span class="nav-count">80</span>':id==='metrics'?'<span class="nav-count">24</span>':''}</a>`).join('')
+    + '<div class="nav-sep"></div><div class="nav-label">LEARNING MODULES</div>'
+    + studyModules.map(([href,label,ico])=>`<a class="nav-link" href="${href}">${icon(ico)}<span>${label}</span></a>`).join('');
   document.getElementById('nav-list').innerHTML=navHtml();
   function updateProgress(){
     const percent=Math.round(state.masteredCourses.length/courses.length*100);
@@ -57,6 +66,7 @@
     const known=Object.values(state.questionStatus).filter(v=>v==='known').length;
     return `<div class="hero"><div class="hero-main"><div class="eyebrow">YOUR STUDY COMPANION / 2026</div><h1>把 Agent 平台，<br>学成一套可验证的系统。</h1><p>从 MCP 到 Agent E2E，沿着真实的 Kubernetes 故障排查场景复习原理、测试策略、代码和面试表达。学习过的内容在这里有序沉淀。</p><div class="hero-actions"><a href="#/path" class="btn primary">继续知识复习 ${icon('arrow')}</a><a href="#/flash" class="btn dark-ghost">随机面试抽题 ${icon('refresh')}</a></div></div><div class="hero-visual" aria-hidden="true"><div class="orbit"></div><div class="orbit"></div><div class="orbit-center">Agent</div><div class="orbit-node">MCP</div><div class="orbit-node">RAG</div><div class="orbit-node">Eval</div><div class="orbit-node">Skill</div></div></div>
     <div class="stats">${stat('已经覆盖的课程','9<span>/ 9</span>','从 MCP 到 Agent Eval')}${stat('课程复习进度',state.masteredCourses.length+'<span>/ 9</span>','由你自己标记复习完成')}${stat('面试题库',`80<span>题</span>`,`${known} 道已掌握`)}${stat('评测指标',`24<span>项</span>`,'含公式、采集来源与误区')}</div>
+    <div class="subheading"><h2>其他学习模块</h2><small>独立子站，进度分开保存</small></div><div class="course-grid">${studyModules.map(([href,label,ico,desc])=>`<a class="course-card" href="${href}"><div class="course-upper"><span class="course-icon">${icon(ico)}</span><span class="course-number">模块</span></div><h3>${esc(label)}</h3><p class="desc">${esc(desc)}</p><div class="course-bottom"><span>进入模块</span><span>${icon('chevron')}</span></div></a>`).join('')}</div>
     <div class="subheading"><h2>课程知识地图</h2><a class="btn flat" href="#/path">查看全部 ${icon('arrow')}</a></div><div class="course-grid">${courses.slice(0,6).map(courseCard).join('')}</div>
     <div class="subheading"><h2>你近期重点追问过</h2><a class="btn flat" href="#/followups">全部 30 个问题 ${icon('arrow')}</a></div><div class="three-col">${D.followups.slice(12,15).concat(D.followups.slice(18,21)).map(([q,a,id])=>`<a class="panel" href="${url('lesson',id)}"><span class="tag">${esc(courses.find(c=>c.id===id)?.title||id)}</span><h3 style="margin:12px 0 7px">${esc(q)}</h3><p style="font-size:12px;line-height:1.8">${esc(a)}</p></a>`).join('')}</div>
     <div class="subheading"><h2>优先复习顺序</h2><small>面试前 30 分钟</small></div><div class="two-col"><div class="panel"><span class="small-label">01 / 最重要的工程问题</span><h3>Runtime 状态与错误定位</h3><p>Run 成功与 Task 成功的区别、工具调用参数、HTTP/WS 生命周期、Trace 错误归因。</p><a class="btn small" href="#/lesson/eval">复习评测与 Trace ${icon('arrow')}</a></div><div class="panel"><span class="small-label">02 / 最值得实际写代码</span><h3>asyncio + pytest 故障注入</h3><p>从串行 await，到 gather、wait_for、Event 并发验证，再到跨用户和幂等测试。</p><a class="btn small" href="#/lab">查看代码速查 ${icon('arrow')}</a></div></div>`;
