@@ -73,9 +73,32 @@
     return `<article class="q-card"><button class="q-head" type="button" data-action="toggle-q" data-id="${esc(q.id)}" aria-expanded="${open}"><span class="q-id">${esc(q.id)}</span><span><strong>${esc(q.question)}</strong><small>${esc(q.topic || '')}${known ? ' · 已掌握' : ''}${star ? ' · 已收藏' : ''}</small></span></button>${open ? `<div class="q-body"><p>${nl(q.answer)}</p>${(q.followups || []).length ? `<div class="notice"><b>追问</b>${bullets(q.followups)}</div>` : ''}${(q.testing || []).length ? `<div class="notice warn"><b>怎么测</b>${bullets(q.testing)}</div>` : ''}<div class="q-actions"><button type="button" class="${known ? 'on-ok' : ''}" data-action="know" data-id="${esc(q.id)}">${known ? '已掌握' : '标记掌握'}</button><button type="button" class="${star ? 'on-star' : ''}" data-action="star" data-id="${esc(q.id)}">${star ? '已收藏' : '收藏'}</button></div></div>` : ''}</article>`;
   }
 
+  function renderBriefing() {
+    const briefs = D.briefings || [];
+    if (!briefs.length) return '';
+    const current = briefs.find(item => item.id === route()[1]) || briefs[0];
+    const lesson = lessons.find(item => item.id === current.lesson);
+    const question = questions.find(item => item.id === current.question);
+    const links = briefs.map(item =>
+      `<a class="btn small" href="#/home/${encodeURIComponent(item.id)}" ${item === current ? 'aria-current="page"' : ''}>${esc(item.label)}</a>`
+    ).join('');
+    const paths = current.paths.map(path =>
+      `<div class="brief-path"><strong>${esc(path.name)}</strong>${flow(path.steps)}</div>`
+    ).join('');
+    return `<section class="panel briefing">
+      <nav aria-label="讲解视角">${links}</nav>
+      <h2>${esc(current.title)}</h2>
+      ${paths}
+      <h3>${esc(current.duration)}讲稿</h3>
+      <div class="brief-script">${nl(current.script)}</div>
+      <details><summary>追问 · ${esc(question.question)}</summary><p>${nl(question.answer)}</p></details>
+      <a class="btn small" href="#/lesson/${encodeURIComponent(lesson.id)}">深入学习 · ${esc(lesson.title)} →</a>
+    </section>`;
+  }
   function renderHome() {
     const lessonDone = state.masteredLessons.length;
     return `<section class="hero"><div><div class="eyebrow">${esc(D.meta.eyebrow || 'STUDY MODULE')}</div><h1>${esc(D.meta.headline || D.meta.title)}</h1><p>${esc(D.meta.summary || '')}</p><div class="top-actions"><a class="btn primary" href="#/lessons">从课程开始</a><a class="btn ghost" href="#/flash">随机抽题</a></div></div></section>
+      ${renderBriefing()}
       <div class="stats"><div class="stat"><small>课程</small><strong>${lessons.length}</strong></div><div class="stat"><small>课程复习</small><strong>${lessonDone}<span> / ${lessons.length}</span></strong></div><div class="stat"><small>面试题</small><strong>${questions.length}</strong></div><div class="stat"><small>已掌握</small><strong>${knownCount()}<span> / ${questions.length}</span></strong></div></div>
       <div class="subhead"><h2>课程</h2><a class="btn small" href="#/lessons">全部课程</a></div><div class="grid">${lessons.slice(0, 6).map(lessonCard).join('')}</div>
       <div class="subhead"><h2>面试里先能讲清的三件事</h2></div><div class="grid">${(D.meta.highlights || []).map(h => `<div class="panel"><span class="tag">${esc(h.tag || '')}</span><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join('')}</div>`;
@@ -94,6 +117,7 @@
       <div class="panel"><h3>机制</h3><p>${nl(lesson.principle || '')}</p>${flow(lesson.flow)}</div>
       <div class="panel"><h3>常见误区</h3>${bullets(lesson.pitfalls)}</div>
       <div class="panel"><h3>测试时看什么</h3><p>${nl(lesson.testView || '')}</p>${lesson.code ? codeBlock(lesson.code, lesson.lang, 'lesson-' + lesson.id) : ''}</div>
+      ${lesson.topic ? `<div class="subhead"><h2>本节追问</h2></div>${questions.filter(q => q.topic === lesson.topic).map(questionCard).join('')}` : ''}
       <div class="top-actions" style="margin-top:16px"><button class="btn ${done ? 'on' : ''}" type="button" data-action="master-lesson" data-id="${esc(lesson.id)}">${done ? '已标记复习完成' : '标记本轮复习完成'}</button>${prev ? `<a class="btn" href="#/lesson/${encodeURIComponent(prev.id)}">上一节</a>` : ''}${next ? `<a class="btn" href="#/lesson/${encodeURIComponent(next.id)}">下一节</a>` : ''}</div>`;
   }
   function renderQuestions() {

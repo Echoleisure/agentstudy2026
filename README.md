@@ -4,7 +4,7 @@
 
 - **课程**：MCP、Agent Runtime、Session/Context、RAG、Memory、Skill、Sandbox、Multi-Agent + asyncio、Agent E2E/Trace/Eval（共 9 个模块）
 - **内容**：80 道带追问面试题、24 项质量与性能指标、30 个易混淆追问、功能测试案例及 Python 代码速查
-- **独立学习模块**：八股 P0、Docker、Kubernetes、AI Coding、端侧大模型。主站首页和侧栏可以进入，进度按模块存在各自的浏览器本地存储里。
+- **独立学习模块**：八股 P0、Docker、Kubernetes、云网络架构、AI Coding、端侧大模型。主站首页和侧栏可以进入，进度按模块存在各自的浏览器本地存储里。
 - **交互**：站内搜索、课程完成标记、面试随机抽题、收藏、笔记、JSON 导入/导出、明暗主题
 - **存储**：所有个人记录仅保存在浏览器 `localStorage`，不会上传到 GitHub，换设备请手动备份。
 
@@ -41,15 +41,16 @@ python3 -m http.server 8000
 | `interview-p0/` | MySQL、Redis、网络、API 网关、LLM 调用的八股题 |
 | `docker/` | 镜像、隔离、网络、存储、Compose 和容器测试 |
 | `k8s/` | 工作负载、网络存储、调度、RBAC、控制器和验收 |
+| [云网络架构](cloud-network/) | 产品与研发讲稿、业务流量图、网络验收案例和追问 |
 | `ai-coding/` | IDE / CLI / 云端编码 Agent、说明文件、技能、MCP、Hook |
 | `edge-llm/` | 量化、端侧运行时、端云路由和终端指标 |
 
-Docker、Kubernetes、AI Coding、端侧大模型共用 `kit/module.js` 和 `kit/module.css`。每个模块只有一个页面 `index.html` 和一份数据 `content.js`。`content.js` 的格式是 `window.MODULE_DATA = { ... };`，里面包括：
+Docker、Kubernetes、云网络架构、AI Coding、端侧大模型共用 `kit/module.js` 和 `kit/module.css`。每个模块只有一个页面 `index.html` 和一份数据 `content.js`。`content.js` 的格式是 `window.MODULE_DATA = { ... };`，里面包括：
 
 - `meta`：模块 id、标题、简介、核对日期
 - `lessons`：`id`、`title`、`one`、`principle`、`flow`、`pitfalls`、`testView`、可选 `code`
 - `questions`：`id`、`topic`、`question`、`answer`、`followups`、`testing`
-- `labs` 和 `sources`：可选
+- `briefings`、`labs` 和 `sources`：可选的架构讲稿、实操和资料
 
 新增一个模块时：复制任一模块目录，改 `meta.id` 和正文，在根目录 `app.js` 的 `studyModules` 里加一条入口，然后运行 `python3 scripts/check_modules.py`。不要把密钥、内网地址和个人笔记写进 `content.js`。
 

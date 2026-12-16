@@ -44,6 +44,7 @@
     ['interview-p0/','八股 P0','book','MySQL、Redis、网络、网关与模型调用'],
     ['docker/','Docker','layers','镜像、隔离、网络与容器测试'],
     ['k8s/','Kubernetes','shield','工作负载、网络存储、控制器'],
+    ['cloud-network/','云网络架构','layers','产品组网、技术架构、讲稿与追问'],
     ['ai-coding/','AI Coding','code','IDE、CLI Agent、Skills 与评测'],
     ['edge-llm/','端侧模型','target','量化、端侧推理与终端测试']
   ];

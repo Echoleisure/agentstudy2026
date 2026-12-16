@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-modules = ['docker', 'k8s', 'ai-coding', 'edge-llm']
+modules = ['docker', 'k8s', 'cloud-network', 'ai-coding', 'edge-llm']
 secrets = ['prod-boson', 'boson-worker', 'sensecore', 'zhanglingfei', '毕设', '硕士', '私人仓库部署']
 lesson_keys = ['id', 'title', 'one', 'principle', 'flow', 'pitfalls', 'testView']
 question_keys = ['id', 'topic', 'question', 'answer', 'followups', 'testing']
@@ -49,6 +49,10 @@ for module in modules:
     question_ids = [item['id'] for item in questions]
     assert len(lesson_ids) == len(set(lesson_ids)), module
     assert len(question_ids) == len(set(question_ids)), module
+    for brief in data.get('briefings', []):
+        assert brief['script'] and brief['paths'] and brief['label'], module
+        assert brief['lesson'] in lesson_ids, (module, brief['lesson'])
+        assert brief['question'] in question_ids, (module, brief['question'])
     for lesson in lessons:
         for key in lesson_keys:
             assert lesson.get(key), (module, lesson.get('id'), key)
